@@ -1,3 +1,4 @@
+import { clerkPlugin } from '@clerk/fastify'
 import { fastifyCors } from '@fastify/cors'
 import { fastifySwagger } from '@fastify/swagger'
 import scalarApiReference from '@scalar/fastify-api-reference'
@@ -10,6 +11,8 @@ import {
 } from 'fastify-type-provider-zod'
 
 export const app = fastify().withTypeProvider<ZodTypeProvider>()
+
+app.register(clerkPlugin)
 
 app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)
