@@ -1,1 +1,8 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme {
+  --font-sans: 'Outfit', sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
