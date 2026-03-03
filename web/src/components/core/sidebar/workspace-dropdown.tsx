@@ -6,11 +6,16 @@ import {
   DropdownMenuItemIndicator,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from '../ui/dropdown-menu'
-import { Text } from '../ui/text'
-import Divider from '../ui/divider'
+} from '../../ui/dropdown-menu'
+import { Text } from '../../ui/text'
+import Divider from '../../ui/divider'
+import { dummyWorkspaces } from '../../../mock'
+import { useCurrentWorkspace } from '../../../stores/workspace-store'
 
 export function WorkspaceDropdown() {
+  const { currentWorkspaceId, currentWorkspace, setCurrentWorkspace } =
+    useCurrentWorkspace()
+
   return (
     <div className="relative p-4">
       <DropdownMenu>
@@ -28,14 +33,15 @@ export function WorkspaceDropdown() {
                   variant="heading-extra-small"
                   className="text-gray-800 dark:text-white truncate"
                 >
-                  Select Workspace
+                  {currentWorkspace?.name}
                 </Text>
                 <Text
                   as="p"
                   variant="paragraph-extra-small"
                   className="text-gray-500 dark:text-zinc-400 truncate"
                 >
-                  2 workspaces
+                  {dummyWorkspaces.length} workspace
+                  {dummyWorkspaces.length !== 1 ? 's' : ''}
                 </Text>
               </div>
             </div>
@@ -54,23 +60,32 @@ export function WorkspaceDropdown() {
               </Text>
             </DropdownMenuLabel>
 
-            <DropdownMenuCheckboxItem
-              checked={true}
-              className="flex items-center gap-3 p-2 cursor-pointer rounded hover:bg-gray-100 dark:hover:bg-zinc-800 outline-none"
-            >
-              <img src={'/favicon.ico'} alt={''} className="w-6 h-6 rounded" />
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-800 dark:text-white truncate">
-                  name
-                </p>
-                <p className="text-xs text-gray-500 dark:text-zinc-400 truncate">
-                  2 members
-                </p>
-              </div>
-              <DropdownMenuItemIndicator>
-                <Check className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-              </DropdownMenuItemIndicator>
-            </DropdownMenuCheckboxItem>
+            {dummyWorkspaces.map((workspace) => (
+              <DropdownMenuCheckboxItem
+                key={workspace.id}
+                checked={workspace.id === currentWorkspaceId}
+                onClick={() => setCurrentWorkspace(workspace.id)}
+                className="flex items-center gap-3 p-2 cursor-pointer rounded hover:bg-gray-100 dark:hover:bg-zinc-800 outline-none"
+              >
+                <img
+                  src={workspace.image_url}
+                  alt={''}
+                  className="w-6 h-6 rounded"
+                />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-gray-800 dark:text-white truncate">
+                    {workspace.name}
+                  </p>
+                  <p className="text-xs text-gray-500 dark:text-zinc-400 truncate">
+                    {workspace.members.length} member
+                    {workspace.members.length === 0 ? '' : 's'}
+                  </p>
+                </div>
+                <DropdownMenuItemIndicator>
+                  <Check className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                </DropdownMenuItemIndicator>
+              </DropdownMenuCheckboxItem>
+            ))}
           </div>
 
           <Divider orientation="horizontal" />

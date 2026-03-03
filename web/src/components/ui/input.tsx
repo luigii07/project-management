@@ -64,9 +64,11 @@ export function Input({
 }: InputProps) {
   return (
     <div className={inputWrapperVariants()}>
-      <Text as="label" variant="label-small" className={inputLabelVariants()}>
-        {label}
-      </Text>
+      {label && (
+        <Text as="label" variant="label-small" className={inputLabelVariants()}>
+          {label}
+        </Text>
+      )}
 
       <div className="relative space-y-10">
         {Icon && <Icon className={inputIconVariants({ variant })} />}

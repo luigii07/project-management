@@ -21,7 +21,7 @@ export function DrawerOverlay({
         data-[state=closed]:animate-out
         data-[state=closed]:fade-out-0
       `,
-        className,
+        className
       )}
       {...props}
     />
@@ -39,7 +39,7 @@ export function DrawerContent({
       <DrawerPrimitive.Content
         className={twMerge(
           `
-          fixed z-60 top-0 left-0 bottom-0 w-full max-w-3xs h-screen
+          fixed z-60 top-0 left-0 bottom-0 w-full max-w-68 h-screen
           data-[state=open]:animate-in
           data-[state=open]:slide-in-from-left-full
           data-[state=open]:duration-200
@@ -47,7 +47,7 @@ export function DrawerContent({
           data-[state=closed]:slide-out-to-left-full
           data-[state=closed]:duration-200
         `,
-          className,
+          className
         )}
         {...props}
       >
