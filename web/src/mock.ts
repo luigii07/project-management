@@ -101,7 +101,7 @@ export const dummyWorkspaces: Workspace[] = [
             type: 'FEATURE',
             priority: 'HIGH',
             assigneeId: 'user_1',
-            due_date: '2025-10-31T00:00:00.000Z',
+            due_date: '2026-10-31T00:00:00.000Z',
             createdAt: '2025-10-13T08:04:04.084Z',
             updatedAt: '2025-10-13T08:04:04.084Z',
             assignee: dummyUsers[0],

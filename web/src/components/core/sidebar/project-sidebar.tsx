@@ -26,17 +26,17 @@ export function ProjectSidebar() {
     {
       title: 'Tasks',
       icon: KanbanIcon,
-      url: `/projectsDetail?id=${projectId}&tab=tasks`,
+      url: `/project-details?id=${projectId}&tab=tasks`,
     },
     {
       title: 'Calendar',
       icon: CalendarIcon,
-      url: `/projectsDetail?id=${projectId}&tab=calendar`,
+      url: `/project-details?id=${projectId}&tab=calendar`,
     },
     {
       title: 'Settings',
       icon: SettingsIcon,
-      url: `/projectsDetail?id=${projectId}&tab=settings`,
+      url: `/project-details?id=${projectId}&tab=settings`,
     },
   ]
 
@@ -91,7 +91,7 @@ export function ProjectSidebar() {
             <CollapsibleContent className="ml-5 mt-1 space-y-1">
               {getProjectSubItems(project.id).map((subItem) => {
                 const isActive =
-                  location.pathname === '/projectsDetail' &&
+                  location.pathname === '/project-details' &&
                   searchParams.get('id') === project.id &&
                   searchParams.get('tab') === subItem.title.toLowerCase()
 

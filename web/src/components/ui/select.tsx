@@ -29,7 +29,7 @@ export function SelectTrigger({
         transition-colors
       data-placeholder:text-zinc-400 dark:data-placeholder:text-zinc-500
       `,
-        className,
+        className
       )}
       {...props}
     >
@@ -53,9 +53,10 @@ export function SelectContent({
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
         position={position}
+        sideOffset={4}
         className={twMerge(
           `
-          relative z-50 min-w-32 overflow-hidden
+          relative z-100 min-w-32 overflow-hidden
           rounded border border-zinc-300 dark:border-zinc-700
           bg-white dark:bg-zinc-900
           text-zinc-900 dark:text-zinc-200
@@ -67,7 +68,7 @@ export function SelectContent({
           data-[state=closed]:fade-out-0
           data-[state=closed]:zoom-out-95
         `,
-          className,
+          className
         )}
         {...props}
       >
@@ -75,7 +76,7 @@ export function SelectContent({
           className={twMerge(
             'p-1',
             position === 'popper' &&
-              'h-(--radix-select-trigger-height) w-(--radix-select-trigger-width)',
+              'h-(--radix-select-trigger-height) w-(--radix-select-trigger-width)'
           )}
         >
           {children}
@@ -99,7 +100,7 @@ export function SelectItem({
       focus:bg-zinc-100 dark:focus:bg-zinc-800
         data-disabled:pointer-events-none data-disabled:opacity-50
       `,
-        className,
+        className
       )}
       {...props}
     >
@@ -138,7 +139,7 @@ export function SelectSeparator({
     <SelectPrimitive.Separator
       className={twMerge(
         '-mx-1 my-1 h-px bg-zinc-200 dark:bg-zinc-700',
-        className,
+        className
       )}
       {...props}
     />

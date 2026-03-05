@@ -1,16 +1,6 @@
 import type { Project } from '../../projects/models/project'
 import type { User } from '../../users/models/user'
-
-export type WorkspaceRole = 'ADMIN' | 'MEMBER'
-
-export interface WorkspaceMember {
-  id: string
-  userId: string
-  workspaceId: string
-  message: string
-  role: WorkspaceRole
-  user: User
-}
+import type { WorkspaceMember } from '../../workspace-members/models/workspace-member'
 
 export interface Workspace {
   id: string

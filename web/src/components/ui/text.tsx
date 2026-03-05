@@ -5,6 +5,7 @@ const textVariants = tv({
   base: 'font-sans text-zinc-900 dark:text-zinc-200 transition-colors',
   variants: {
     variant: {
+      'heading-extra-large': 'text-3xl font-bold',
       'heading-large': 'text-2xl font-semibold',
       'heading-medium': 'text-xl font-medium',
       'heading-small': 'text-base font-semibold',
@@ -40,6 +41,6 @@ export function Text({
       className: textVariants({ variant, className }),
       ...props,
     },
-    children,
+    children
   )
 }

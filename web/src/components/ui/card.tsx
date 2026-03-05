@@ -32,6 +32,6 @@ export default function Card({
       className: cardVariants({ variant, className }),
       ...props,
     },
-    children,
+    children
   )
 }

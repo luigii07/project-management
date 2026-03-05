@@ -8,7 +8,7 @@ export const inputWrapperVariants = tv({
 })
 
 export const inputVariants = tv({
-  base: 'w-full rounded text-sm px-3 py-2 focus:outline-none transition-colors',
+  base: 'w-full rounded text-sm px-3 py-2 focus:outline-none transition duration-400',
   variants: {
     variant: {
       default:

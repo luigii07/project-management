@@ -50,7 +50,7 @@ export function Textarea({
   ...props
 }: TextareaProps) {
   return (
-    <div className={textareaWrapperVariants()}>
+    <div className={textareaWrapperVariants({ className })}>
       <Text
         as="label"
         variant="label-small"
@@ -64,7 +64,7 @@ export function Textarea({
           className={textareaVariants({
             variant,
             error: !!errorMessage,
-            className: twMerge('px-3', className),
+            className: twMerge('px-3'),
           })}
           {...props}
         />
