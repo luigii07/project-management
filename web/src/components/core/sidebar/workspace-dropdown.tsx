@@ -11,10 +11,22 @@ import { Text } from '../../ui/text'
 import Divider from '../../ui/divider'
 import { dummyWorkspaces } from '../../../mock'
 import { useCurrentWorkspace } from '../../../stores/workspace-store'
+import { useWorkspacesMock } from '../../../mock/mock-workspaces'
+import Skeleton from '../../ui/skeleton'
 
 export function WorkspaceDropdown() {
   const { currentWorkspaceId, currentWorkspace, setCurrentWorkspace } =
     useCurrentWorkspace()
+
+  const { workspaces, isLoadingWorkspaces } = useWorkspacesMock()
+
+  if (isLoadingWorkspaces) {
+    return (
+      <div className="relative p-4">
+        <Skeleton className="w-full h-15" />
+      </div>
+    )
+  }
 
   return (
     <div className="relative p-4">
@@ -60,7 +72,7 @@ export function WorkspaceDropdown() {
               </Text>
             </DropdownMenuLabel>
 
-            {dummyWorkspaces.map((workspace) => (
+            {workspaces.map((workspace) => (
               <DropdownMenuCheckboxItem
                 key={workspace.id}
                 checked={workspace.id === currentWorkspaceId}
@@ -77,8 +89,8 @@ export function WorkspaceDropdown() {
                     {workspace.name}
                   </p>
                   <p className="text-xs text-gray-500 dark:text-zinc-400 truncate">
-                    {workspace.members.length} member
-                    {workspace.members.length === 0 ? '' : 's'}
+                    {workspace?.members.length} member
+                    {workspace?.members.length === 0 ? '' : 's'}
                   </p>
                 </div>
                 <DropdownMenuItemIndicator>

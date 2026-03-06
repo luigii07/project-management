@@ -1,4 +1,3 @@
-import type { Task } from '../../tasks/models/task'
 import type { User } from '../../users/models/user'
 
 export type Priority = 'LOW' | 'MEDIUM' | 'HIGH'
@@ -30,6 +29,5 @@ export interface Project {
   progress: number
   createdAt: string
   updatedAt: string
-  tasks: Task[]
   members: ProjectMember[]
 }

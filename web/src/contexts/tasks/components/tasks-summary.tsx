@@ -1,20 +1,11 @@
 import { AlertTriangle, ArrowRight, Clock, User } from 'lucide-react'
-import { useCurrentWorkspace } from '../../../stores/workspace-store'
-import React from 'react'
-import type { Task } from '../models/task'
 import Card from '../../../components/ui/card'
 import { Text } from '../../../components/ui/text'
+import { useMyStasksMock } from '../../../mock/mock-tasks'
+import Skeleton from '../../../components/ui/skeleton'
 
 export function TasksSummary() {
-  const { currentWorkspace } = useCurrentWorkspace()
-
-  const [tasks, setTasks] = React.useState<Task[]>([])
-
-  React.useEffect(() => {
-    if (currentWorkspace) {
-      setTasks(currentWorkspace.projects.flatMap((project) => project.tasks))
-    }
-  }, [currentWorkspace])
+  const { myTasks: tasks, isLoadingMyTasks } = useMyStasksMock('user_1')
 
   const myTasks = tasks.filter((task) => task.assigneeId === 'user_1')
 
@@ -74,17 +65,22 @@ export function TasksSummary() {
                 >
                   {card.title}
                 </Text>
-                <Text
-                  variant="paragraph-extra-small"
-                  className={`inline-block mt-1 px-2 py-1 rounded font-semibold ${card.color}`}
-                >
-                  {card.count}
-                </Text>
+
+                {!isLoadingMyTasks ? (
+                  <Text
+                    variant="paragraph-extra-small"
+                    className={`inline-block mt-1 px-2 py-1 rounded font-semibold ${card.color}`}
+                  >
+                    {card.count}
+                  </Text>
+                ) : (
+                  <Skeleton className="size-6" />
+                )}
               </div>
             </div>
           </div>
           <div className="p-4">
-            {card.items.length === 0 ? (
+            {!isLoadingMyTasks && card.items.length === 0 && (
               <Text
                 as="p"
                 variant="paragraph-small"
@@ -92,37 +88,50 @@ export function TasksSummary() {
               >
                 No {card.title.toLowerCase()}
               </Text>
-            ) : (
-              <div className="space-y-3">
-                {card.items.map((issue) => (
-                  <div
-                    key={issue.id}
-                    className="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-                  >
-                    <Text
-                      as="h4"
-                      variant="label-small"
-                      className="text-gray-800 dark:text-white truncate"
-                    >
-                      {issue.title}
-                    </Text>
-                    <Text
-                      as="p"
-                      variant="paragraph-extra-small"
-                      className="text-gray-600 dark:text-zinc-400 capitalize mt-1"
-                    >
-                      {issue.type} • {issue.priority} priority
-                    </Text>
-                  </div>
-                ))}
-                {card.count > 3 && (
-                  <button className="flex items-center justify-center w-full text-sm text-gray-500 dark:text-zinc-400 hover:text-gray-800 dark:hover:text-white mt-2">
-                    View {card.count - 3} more{' '}
-                    <ArrowRight className="w-3 h-3 ml-2" />
-                  </button>
-                )}
-              </div>
             )}
+
+            <div className="space-y-3">
+              {!isLoadingMyTasks && (
+                <>
+                  {card.items.map((issue) => (
+                    <div
+                      key={issue.id}
+                      className="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                    >
+                      <Text
+                        as="h4"
+                        variant="label-small"
+                        className="text-gray-800 dark:text-white truncate"
+                      >
+                        {issue.title}
+                      </Text>
+                      <Text
+                        as="p"
+                        variant="paragraph-extra-small"
+                        className="text-gray-600 dark:text-zinc-400 capitalize mt-1"
+                      >
+                        {issue.type} • {issue.priority} priority
+                      </Text>
+                    </div>
+                  ))}
+                  {card.count > 3 && (
+                    <button className="flex items-center justify-center w-full text-sm text-gray-500 dark:text-zinc-400 hover:text-gray-800 dark:hover:text-white mt-2">
+                      View {card.count - 3} more{' '}
+                      <ArrowRight className="w-3 h-3 ml-2" />
+                    </button>
+                  )}
+                </>
+              )}
+
+              {isLoadingMyTasks &&
+                Array.from({ length: 3 }).map((_, index) => (
+                  <Skeleton
+                    key={`loading-tasks-${index}`}
+                    className="w-full h-16"
+                    rounded="lg"
+                  />
+                ))}
+            </div>
           </div>
         </Card>
       ))}

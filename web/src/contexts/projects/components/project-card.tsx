@@ -21,7 +21,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <Link
-      to={`/projectsDetail?id=${project.id}&tab=tasks`}
+      to={`/project-details?id=${project.id}&tab=tasks`}
       className={twMerge(
         cardVariants(),
         'bg-white dark:bg-zinc-950 dark:bg-linear-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 rounded-lg p-5 transition-all duration-400 group'

@@ -10,13 +10,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../components/ui/select'
-import { useCurrentWorkspace } from '../stores/workspace-store'
 import { ProjectCard } from '../contexts/projects/components/project-card'
+import { useProjectsMock } from '../mock/mock-projects'
+import Skeleton from '../components/ui/skeleton'
 
 export function Projects() {
-  const { currentWorkspace } = useCurrentWorkspace()
-
-  const projects = currentWorkspace?.projects
+  const { projects, isLoadingProjects } = useProjectsMock()
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
@@ -82,7 +81,7 @@ export function Projects() {
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects?.length === 0 ? (
+        {!isLoadingProjects && projects?.length === 0 && (
           <div className="col-span-full text-center py-16">
             <div className="w-24 h-24 mx-auto mb-6 bg-gray-200 dark:bg-zinc-800 rounded-full flex items-center justify-center">
               <FolderOpen className="w-12 h-12 text-gray-400 dark:text-zinc-500" />
@@ -109,11 +108,41 @@ export function Projects() {
               }
             />
           </div>
-        ) : (
+        )}
+
+        {!isLoadingProjects &&
+          projects.length > 0 &&
           projects?.map((project) => (
             <ProjectCard key={project.id} project={project} />
-          ))
-        )}
+          ))}
+
+        {isLoadingProjects &&
+          Array.from({ length: 3 }).map((_, index) => (
+            <div
+              key={`loading-projects-${index}`}
+              className="flex flex-col w-full h-50 p-5 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 transition duration-400"
+            >
+              <div className="mb-6">
+                <Skeleton className="w-1/2 h-5 mb-3" rounded="sm" />
+                <Skeleton className="w-full h-4 mb-1" rounded="sm" />
+                <Skeleton className="w-3/5 h-4 mb-1" rounded="sm" />
+              </div>
+
+              <div className="flex justify-between items-center">
+                <Skeleton className="w-20 h-6" rounded="sm" />
+                <Skeleton className="w-24 h-4" rounded="sm" />
+              </div>
+
+              <div className="space-y-2 mt-auto">
+                <div className="flex justify-between items-center">
+                  <Skeleton className="w-14 h-2.5" rounded="xs" />
+                  <Skeleton className="w-5 h-3" />
+                </div>
+
+                <Skeleton className="w-full h-1.5" rounded="full" />
+              </div>
+            </div>
+          ))}
       </div>
     </div>
   )

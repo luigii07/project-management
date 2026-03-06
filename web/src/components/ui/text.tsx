@@ -2,7 +2,7 @@ import React from 'react'
 import { tv, type VariantProps } from 'tailwind-variants'
 
 const textVariants = tv({
-  base: 'font-sans text-zinc-900 dark:text-zinc-200 transition-colors',
+  base: 'font-sans text-zinc-900 dark:text-zinc-200 transition-colors duration-400',
   variants: {
     variant: {
       'heading-extra-large': 'text-3xl font-bold',

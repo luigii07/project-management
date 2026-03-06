@@ -46,7 +46,7 @@
     filter: invert(100%);
   }
 
-  /* input[type='checkbox'] {
+  input[type='checkbox'] {
     appearance: none;
     background-color: #d1d5db;
     border-radius: 9999px;
@@ -61,5 +61,5 @@
 
   input[type='checkbox']:checked {
     background-color: #3b82f6;
-  } */
+  }
 }

@@ -8,7 +8,6 @@ import {
 } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { Text } from '../components/ui/text'
-import { useCurrentWorkspace } from '../stores/workspace-store'
 import { Button } from '../components/ui/button'
 import Card from '../components/ui/card'
 import {
@@ -17,11 +16,14 @@ import {
   TabsRoot,
   TabsTrigger,
 } from '../components/ui/tabs'
-import { ProjectTasks } from '../contexts/projects/components/project-tasks'
+import { ProjectTasks } from '../contexts/tasks/components/tasks-table'
 import { ProjectCalendar } from '../contexts/projects/components/project-calendar'
-import type { Task } from '../contexts/tasks/models/task'
 import { CreateTaskDialog } from '../contexts/tasks/components/create-task-dialog'
 import { ProjectSettings } from '../contexts/projects/components/project-settings'
+import { useProjectMock } from '../mock/mock-projects'
+import { useProjectTasksMock } from '../mock/mock-tasks'
+import { BadgeProjectStatus } from '../contexts/projects/components/badge-project-status'
+import Skeleton from '../components/ui/skeleton'
 
 export function ProjectDetails() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -29,23 +31,14 @@ export function ProjectDetails() {
   const id = searchParams.get('id')
 
   const navigate = useNavigate()
-  const { currentWorkspace } = useCurrentWorkspace()
 
-  const project = currentWorkspace?.projects.find(
-    (project) => project.id === id
+  const { project, isLoadingProject } = useProjectMock(
+    searchParams.get('id') as string
   )
 
-  const tasks: Task[] = project?.tasks as Task[]
-
-  const statusColors = {
-    PLANNING: 'bg-zinc-200 text-zinc-900 dark:bg-zinc-600 dark:text-zinc-200',
-    ACTIVE:
-      'bg-emerald-200 text-emerald-900 dark:bg-emerald-500 dark:text-emerald-900',
-    ON_HOLD:
-      'bg-amber-200 text-amber-900 dark:bg-amber-500 dark:text-amber-900',
-    COMPLETED: 'bg-blue-200 text-blue-900 dark:bg-blue-500 dark:text-blue-900',
-    CANCELLED: 'bg-red-200 text-red-900 dark:bg-red-500 dark:text-red-900',
-  }
+  const { tasks, isLoadingTasks } = useProjectTasksMock(
+    searchParams.get('id') as string
+  )
 
   function handleTabChange(value: string) {
     setSearchParams({ id: id as string, tab: value })
@@ -55,6 +48,31 @@ export function ProjectDetails() {
     { key: 'tasks', label: 'Tasks', icon: FileStackIcon },
     { key: 'calendar', label: 'Calendar', icon: CalendarIcon },
     { key: 'settings', label: 'Settings', icon: SettingsIcon },
+  ]
+
+  const infoCards = [
+    {
+      label: 'Total Tasks',
+      value: tasks?.length,
+      color: 'text-zinc-900 dark:text-white',
+    },
+    {
+      label: 'Completed',
+      value: tasks?.filter((t) => t.status === 'DONE').length,
+      color: 'text-emerald-700 dark:text-emerald-400',
+    },
+    {
+      label: 'In Progress',
+      value: tasks?.filter(
+        (t) => t.status === 'IN_PROGRESS' || t.status === 'TODO'
+      ).length,
+      color: 'text-amber-700 dark:text-amber-400',
+    },
+    {
+      label: 'Team Members',
+      value: project?.members?.length || 0,
+      color: 'text-blue-700 dark:text-blue-400',
+    },
   ]
 
   if (!project) {
@@ -90,11 +108,9 @@ export function ProjectDetails() {
             <Text as="h1" variant="heading-medium">
               {project?.name}
             </Text>
-            <span
-              className={`px-2 py-1 rounded text-xs capitalize ${statusColors[project.status]}`}
-            >
+            <BadgeProjectStatus variant={project.status}>
               {project?.status.replace('_', ' ')}
-            </span>
+            </BadgeProjectStatus>
           </div>
         </div>
 
@@ -103,52 +119,36 @@ export function ProjectDetails() {
 
       {/* Info Cards */}
       <div className="grid grid-cols-2 sm:flex flex-wrap gap-6">
-        {[
-          {
-            label: 'Total Tasks',
-            value: tasks?.length,
-            color: 'text-zinc-900 dark:text-white',
-          },
-          {
-            label: 'Completed',
-            value: tasks?.filter((t) => t.status === 'DONE').length,
-            color: 'text-emerald-700 dark:text-emerald-400',
-          },
-          {
-            label: 'In Progress',
-            value: tasks?.filter(
-              (t) => t.status === 'IN_PROGRESS' || t.status === 'TODO'
-            ).length,
-            color: 'text-amber-700 dark:text-amber-400',
-          },
-          {
-            label: 'Team Members',
-            value: project?.members?.length || 0,
-            color: 'text-blue-700 dark:text-blue-400',
-          },
-        ].map((card, idx) => (
-          <Card
-            key={idx}
-            className="dark:bg-linear-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 flex justify-between sm:min-w-60 p-4 py-2.5 rounded"
-          >
-            <div>
-              <Text
-                variant="label-small"
-                className="text-zinc-600 dark:text-zinc-400"
-              >
-                {card.label}
-              </Text>
-              <Text
-                as="div"
-                variant="heading-large"
-                className={`${card.color}`}
-              >
-                {card.value}
-              </Text>
-            </div>
-            <ZapIcon className={`size-4 ${card.color}`} />
-          </Card>
-        ))}
+        {!isLoadingProject &&
+          !isLoadingTasks &&
+          infoCards.map((card, idx) => (
+            <Card
+              key={idx}
+              className="dark:bg-linear-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 flex justify-between sm:min-w-60 p-4 py-2.5 rounded"
+            >
+              <div>
+                <Text
+                  variant="label-small"
+                  className="text-zinc-600 dark:text-zinc-400"
+                >
+                  {card.label}
+                </Text>
+                <Text
+                  as="div"
+                  variant="heading-large"
+                  className={`${card.color}`}
+                >
+                  {card.value}
+                </Text>
+              </div>
+              <ZapIcon className={`size-4 ${card.color}`} />
+            </Card>
+          ))}
+
+        {(isLoadingProject || isLoadingTasks) &&
+          Array.from({ length: 4 }).map((_, index) => (
+            <Skeleton key={`loading-tasks-${index}`} className="w-60 h-19" />
+          ))}
       </div>
 
       {/* Tabs */}

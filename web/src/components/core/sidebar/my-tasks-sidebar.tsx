@@ -7,22 +7,16 @@ import {
   CollapsibleRoot,
   CollapsibleTrigger,
 } from '../../ui/collapsible'
-import { useCurrentWorkspace } from '../../../stores/workspace-store'
 import type { TaskStatus } from '../../../contexts/tasks/models/task'
+import { useMyStasksMock } from '../../../mock/mock-tasks'
+import Skeleton from '../../ui/skeleton'
 
 export function MyTasksSidebar() {
   const [showMyTasks, setShowMyTasks] = React.useState(false)
-  const { currentWorkspace, currentWorkspaceId } = useCurrentWorkspace()
 
-  React.useEffect(() => {}, [currentWorkspaceId, currentWorkspace])
+  const { myTasks, isLoadingMyTasks } = useMyStasksMock('user_1' as string)
 
-  const myTasks = React.useMemo(() => {
-    return currentWorkspace?.projects.flatMap((project) => {
-      return project.tasks.filter((task) => task.assigneeId === 'user_1')
-    })
-  }, [currentWorkspace])
-
-  const getTaskStatusColor = (status: TaskStatus) => {
+  function getTaskStatusColor(status: TaskStatus) {
     switch (status) {
       case 'DONE':
         return 'bg-green-500'
@@ -33,6 +27,14 @@ export function MyTasksSidebar() {
       default:
         return 'bg-gray-400 dark:bg-zinc-400'
     }
+  }
+
+  if (isLoadingMyTasks) {
+    return (
+      <div className="mt-6 px-3">
+        <Skeleton className="w-full h-9" rounded="lg" />
+      </div>
+    )
   }
 
   return (
